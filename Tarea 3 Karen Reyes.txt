@@ -1,0 +1,46 @@
+Python 3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)] on win32
+Enter "help" below or click "Help" above for more information.
+# Diccionario de registros del sensor BME680 (Escenario 1)
+
+mapa_bme680 = {
+    "0x60": {
+        "register_name": "Configuración de filtro",
+...         "status": True,
+...         "calib_val": 12,
+...         "limit": 100
+...     },
+...     "0x61": {
+...         "register_name": "Control de gas",
+...         "status": True,
+...         "calib_val": 55,
+...         "limit": 200
+...     },
+...     "0x62": {
+...         "register_name": "Datos de humedad",
+...         "status": False,
+...         "calib_val": 88,
+...         "limit": 90
+...     }
+... }
+... 
+... 
+... def consultar_registro(consulta):
+...     consulta = consulta.strip().lower()
+...     datos = mapa_bme680.get(consulta)
+... 
+...     if datos:
+...         print(f"\nRegistro encontrado: {consulta}")
+...         print(f"Nombre del registro: {datos['register_name']}")
+...         for clave, valor in datos.items():
+...             if clave != 'register_name':
+...                 print(f"{clave.capitalize()}: {valor}")
+... 
+...     else:
+...         print(f"\nRegistro no encontrado. Verifique la dirección"
+...               " o el nombre del registro.")
+... 
+... 
+... # Ciclo de consulta (máximo 5)
+... intentos = 0
+... while intentos < 5:
+...     entrada = input("\nIngrese dirección (ej. 0x60) o nombre del "
