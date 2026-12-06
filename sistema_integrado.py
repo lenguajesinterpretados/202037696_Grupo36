@@ -76,7 +76,7 @@ def ejecutar_baterias():
 # Tarea 3: diccionarios
 # ----------------------------------------------------------------------
 def ejecutar_phocos():
-    m = cargar("diccionarios", "mppt_phocos.py")
+    m = cargar("diccionarios", "Tarea3_diccionario.py")
     if m:
         m.main()
 
