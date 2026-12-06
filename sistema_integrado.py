@@ -94,7 +94,7 @@ def ejecutar_mpu6050():
 
 
 def ejecutar_modbus():
-    m = cargar("diccionarios", "modbus_tuf2000m.py")
+    m = cargar("diccionarios", "sensor_hidrocarburos.py")
     if m:
         m.main()
 
